@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matches | Sports Arena</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50">
+
+  <nav class="bg-[#1a365d] text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center p-1">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <circle cx="50" cy="50" r="45" fill="#1a365d" />
+              <path d="M 50 5 L 50 95 M 5 50 L 95 50" stroke="white" stroke-width="2" />
+            </svg>
+          </div>
+          <span class="text-xl font-bold">SPORTS<span class="text-orange-400">ARENA</span></span>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="nav-link text-sm uppercase">Dashboard</a>
+          <a href="teams.html" class="nav-link text-sm uppercase">Teams</a>
+          <a href="matches.html" class="nav-link text-sm uppercase">Matches</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 py-12">
+    <div class="mb-12 text-center">
+      <h1 class="text-4xl font-extrabold text-slate-800 mb-2">Match Schedule</h1>
+      <p class="text-slate-500 max-w-2xl mx-auto">Track upcoming fixtures, live scores, and past results across all registered leagues.</p>
+    </div>
+
+    <div class="sports-card overflow-hidden mb-12">
+      <div class="p-6 bg-white border-b border-slate-100 flex justify-between items-center">
+        <h2 class="font-bold text-slate-800 uppercase tracking-wider text-sm"><i class="fa-solid fa-calendar-days mr-2 text-blue-500"></i> Upcoming Fixtures</h2>
+        <select class="text-xs bg-slate-50 border border-slate-200 px-3 py-1 rounded outline-none focus:ring-1 focus:ring-blue-500">
+          <option>Week 12</option>
+          <option>Week 13</option>
+          <option>Week 14</option>
+        </select>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="sports-table">
+          <thead>
+            <tr>
+              <th>Date & Time</th>
+              <th>Teams</th>
+              <th>Venue</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-xs">May 20, 18:30</td>
+              <td>
+                <div class="flex items-center gap-3">
+                  <span class="font-bold">Tigers FC</span>
+                  <span class="text-slate-300 font-black">VS</span>
+                  <span class="font-bold">Ravens Utd</span>
+                </div>
+              </td>
+              <td class="text-slate-500 text-xs">National Stadium</td>
+              <td><span class="px-2 py-0.5 bg-green-100 text-green-700 rounded-full text-[10px] font-bold uppercase">Scheduled</span></td>
+              <td><button onclick="openModal('matchDetailModal')" class="text-blue-600 hover:text-blue-800"><i class="fa-solid fa-circle-info"></i></button></td>
+            </tr>
+            <tr>
+              <td class="text-xs">May 21, 20:45</td>
+              <td>
+                <div class="flex items-center gap-3">
+                  <span class="font-bold">Strikers City</span>
+                  <span class="text-slate-300 font-black">VS</span>
+                  <span class="font-bold">Blue Hawks</span>
+                </div>
+              </td>
+              <td class="text-slate-500 text-xs">Hawk Arena</td>
+              <td><span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-[10px] font-bold uppercase">Confirmed</span></td>
+              <td><button class="text-blue-600 hover:text-blue-800"><i class="fa-solid fa-circle-info"></i></button></td>
+            </tr>
+            <tr>
+              <td class="text-xs">May 22, 19:00</td>
+              <td>
+                <div class="flex items-center gap-3">
+                  <span class="font-bold">Lions SC</span>
+                  <span class="text-slate-300 font-black">VS</span>
+                  <span class="font-bold">Wolves FC</span>
+                </div>
+              </td>
+              <td class="text-slate-500 text-xs">The Den</td>
+              <td><span class="px-2 py-0.5 bg-yellow-100 text-yellow-700 rounded-full text-[10px] font-bold uppercase">Pending</span></td>
+              <td><button class="text-blue-600 hover:text-blue-800"><i class="fa-solid fa-circle-info"></i></button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="sports-card p-6">
+        <h3 class="text-lg font-bold mb-6">Field Strategy Visualizer</h3>
+        <div class="bg-slate-900 p-8 rounded-xl shadow-inner mb-6">
+           <canvas id="strategyPitch" width="400" height="225" class="w-full aspect-[16/9] rounded border border-white/5" data-pitch></canvas>
+        </div>
+        <p class="text-xs text-slate-500 italic">Drag players on the interactive pitch to set formations (Requires Lab 4 API).</p>
+      </div>
+
+      <div class="sports-card p-6">
+        <h3 class="text-lg font-bold mb-6">League Attendance Trends</h3>
+        <div class="h-64">
+           <canvas id="attendanceTrends" class="w-full h-full" width="400" height="240"
+            data-barchart
+            data-title="Attendance (per match)"
+            data-values='[{"label":"Wk 8","value":25000},{"label":"Wk 9","value":28400},{"label":"Wk 10","value":22000},{"label":"Wk 11","value":31000},{"label":"Wk 12","value":29500}]'>
+           </canvas>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="matchDetailModal" class="modal-overlay">
+    <div class="modal-content max-w-4xl p-8">
+      <div class="flex justify-between items-center mb-8">
+        <h2 class="text-2xl font-bold">Match Preview</h2>
+        <button onclick="closeModal('matchDetailModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center mb-8">
+        <div class="text-center">
+          <div class="w-24 h-24 mx-auto mb-4 bg-slate-50 rounded-full flex items-center justify-center border border-slate-100 shadow-sm">
+            <i class="fa-solid fa-shield-halved text-4xl text-blue-800"></i>
+          </div>
+          <h3 class="font-bold text-lg">Tigers FC</h3>
+          <p class="text-xs text-green-600 font-bold">L W W D W</p>
+        </div>
+
+        <div class="text-center">
+          <p class="text-slate-400 text-xs uppercase font-bold mb-2">Kick Off</p>
+          <div class="text-4xl font-black text-slate-800 mb-2">18:30</div>
+          <p class="text-xs text-slate-500">Wednesday, May 20</p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-24 h-24 mx-auto mb-4 bg-slate-50 rounded-full flex items-center justify-center border border-slate-100 shadow-sm">
+            <i class="fa-solid fa-shield text-4xl text-red-600"></i>
+          </div>
+          <h3 class="font-bold text-lg">Ravens Utd</h3>
+          <p class="text-xs text-orange-500 font-bold">D W D L W</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 p-6 rounded-xl">
+        <h4 class="text-sm font-bold uppercase text-slate-500 mb-4">Venue Information</h4>
+        <div class="flex flex-col md:flex-row gap-8">
+          <div class="flex-1 space-y-3">
+            <p class="text-sm"><strong>Stadium:</strong> National Arena, London</p>
+            <p class="text-sm"><strong>Capacity:</strong> 65,000 Seats</p>
+            <p class="text-sm"><strong>Weather:</strong> 18°C, Partly Cloudy</p>
+          </div>
+          <div class="flex-1 space-y-3">
+             <p class="text-sm"><strong>Referee:</strong> Michael Dean</p>
+             <p class="text-sm"><strong>Tickets:</strong> $45 - $120</p>
+             <button class="bg-slate-800 text-white w-full py-2 rounded text-xs font-bold uppercase tracking-widest mt-2 hover:bg-black transition-colors">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-slate-900 text-slate-400 py-6 mt-20">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs">
+      © 2026 Sports Arena Management System
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teams | Sports Arena</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50">
+
+  <nav class="bg-[#1a365d] text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center p-1">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <circle cx="50" cy="50" r="45" fill="#1a365d" />
+              <path d="M 50 5 L 50 95 M 5 50 L 95 50" stroke="white" stroke-width="2" />
+              <circle cx="50" cy="50" r="15" fill="none" stroke="white" stroke-width="2" />
+            </svg>
+          </div>
+          <span class="text-xl font-bold">SPORTS<span class="text-orange-400">ARENA</span></span>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="nav-link text-sm uppercase">Dashboard</a>
+          <a href="teams.html" class="nav-link text-sm uppercase">Teams</a>
+          <a href="matches.html" class="nav-link text-sm uppercase">Matches</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 py-12">
+    <div class="flex flex-col md:flex-row justify-between items-center mb-12">
+      <div class="mb-6 md:mb-0">
+        <h1 class="text-3xl font-bold text-slate-800">League Teams</h1>
+        <p class="text-slate-500">Explore and manage professional teams in the current season.</p>
+      </div>
+      <div class="flex gap-4">
+        <div class="relative">
+          <input type="text" placeholder="Search teams..." class="pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none shadow-sm">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400"></i>
+        </div>
+        <button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold shadow hover:bg-blue-700 transition-colors">
+          <i class="fa-solid fa-plus mr-2"></i> NEW TEAM
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 featured-grid">
+      <div class="sports-card team-stripe relative p-6 flex flex-col items-center text-center">
+        <div class="w-24 h-24 bg-white rounded-full p-4 shadow-md mb-4 border border-slate-100 flex items-center justify-center">
+          <svg viewBox="0 0 100 100" class="w-16 h-16">
+            <polygon points="50,5 95,25 95,75 50,95 5,75 5,25" fill="#e53e3e" />
+            <text x="50" y="65" text-anchor="middle" fill="white" font-size="40" font-weight="bold">T</text>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800 mb-1">Tigers FC</h3>
+        <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-4">Premier League</p>
+        <div class="grid grid-cols-3 w-full gap-2 mb-6">
+          <div class="bg-slate-50 p-2 rounded">
+            <p class="text-lg font-bold text-slate-800">12</p>
+            <p class="text-[9px] uppercase text-slate-400">Played</p>
+          </div>
+          <div class="bg-slate-50 p-2 rounded">
+            <p class="text-lg font-bold text-blue-600">8</p>
+            <p class="text-[9px] uppercase text-slate-400">Won</p>
+          </div>
+          <div class="bg-slate-50 p-2 rounded">
+            <p class="text-lg font-bold text-slate-800">25</p>
+            <p class="text-[9px] uppercase text-slate-400">Points</p>
+          </div>
+        </div>
+        <div class="w-full space-y-2">
+          <button class="w-full btn-primary text-sm py-2">MANAGE ROSTER</button>
+          <button onclick="openModal('teamStatsModal')" class="w-full btn-secondary text-sm py-2">VIEW ANALYTICS</button>
+        </div>
+      </div>
+
+      <div class="sports-card team-stripe relative p-6 flex flex-col items-center text-center">
+        <div class="w-24 h-24 bg-white rounded-full p-4 shadow-md mb-4 border border-slate-100 flex items-center justify-center">
+          <svg viewBox="0 0 100 100" class="w-16 h-16">
+            <circle cx="50" cy="50" r="45" fill="#1a365d" />
+            <path d="M 20 50 L 50 20 L 80 50 L 50 80 Z" fill="white" />
+            <text x="50" y="58" text-anchor="middle" fill="#1a365d" font-size="20" font-weight="bold">R</text>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800 mb-1">Ravens Utd</h3>
+        <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-4">Premier League</p>
+        <div class="grid grid-cols-3 w-full gap-2 mb-6">
+          <div class="bg-slate-50 p-2 rounded">
+            <p class="text-lg font-bold text-slate-800">11</p>
+            <p class="text-[9px] uppercase text-slate-400">Played</p>
+          </div>
+          <div class="bg-slate-50 p-2 rounded">
+            <p class="text-lg font-bold text-blue-600">6</p>
+            <p class="text-[9px] uppercase text-slate-400">Won</p>
+          </div>
+          <div class="bg-slate-50 p-2 rounded">
+            <p class="text-lg font-bold text-slate-800">20</p>
+            <p class="text-[9px] uppercase text-slate-400">Points</p>
+          </div>
+        </div>
+        <div class="w-full space-y-2">
+          <button class="w-full btn-primary text-sm py-2">MANAGE ROSTER</button>
+          <button class="w-full btn-secondary text-sm py-2">VIEW ANALYTICS</button>
+        </div>
+      </div>
+
+      <div class="sports-card team-stripe relative p-6 flex flex-col items-center text-center">
+        <div class="w-24 h-24 bg-white rounded-full p-4 shadow-md mb-4 border border-slate-100 flex items-center justify-center">
+          <svg viewBox="0 0 100 100" class="w-16 h-16">
+            <rect x="10" y="10" width="80" height="80" rx="10" fill="#f6ad55" />
+            <circle cx="50" cy="50" r="30" fill="white" opacity="0.3" />
+            <text x="50" y="65" text-anchor="middle" fill="white" font-size="45" font-weight="bold">S</text>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800 mb-1">Strikers City</h3>
+        <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-4">Elite Division</p>
+        <div class="grid grid-cols-3 w-full gap-2 mb-6">
+          <div class="bg-slate-50 p-2 rounded">
+            <p class="text-lg font-bold text-slate-800">10</p>
+            <p class="text-[9px] uppercase text-slate-400">Played</p>
+          </div>
+          <div class="bg-slate-50 p-2 rounded">
+            <p class="text-lg font-bold text-blue-600">7</p>
+            <p class="text-[9px] uppercase text-slate-400">Won</p>
+          </div>
+          <div class="bg-slate-50 p-2 rounded">
+            <p class="text-lg font-bold text-slate-800">22</p>
+            <p class="text-[9px] uppercase text-slate-400">Points</p>
+          </div>
+        </div>
+        <div class="w-full space-y-2">
+          <button class="w-full btn-primary text-sm py-2">MANAGE ROSTER</button>
+          <button class="w-full btn-secondary text-sm py-2">VIEW ANALYTICS</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="teamStatsModal" class="modal-overlay">
+    <div class="modal-content p-8">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold">Tigers FC Analytics</h2>
+        <button onclick="closeModal('teamStatsModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div>
+          <h4 class="text-sm font-bold text-slate-500 uppercase mb-4">Goal Distribution</h4>
+          <canvas id="teamGoals" width="250" height="200" data-barchart data-title="Goals Scored" data-values='[{"label":"H1","value":12},{"label":"H2","value":18},{"label":"ET","value":2}]'></canvas>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-slate-500 uppercase mb-4">Win Probability</h4>
+          <div class="flex justify-center">
+            <canvas id="winProb" width="150" height="150" data-chart data-percent="74" data-color="#27ae60" data-label="Wins"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t border-slate-100">
+        <button onclick="closeModal('teamStatsModal')" class="w-full btn-primary">CLOSE REPORT</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-slate-900 text-slate-400 py-6 mt-20">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs">
+      © 2026 Sports Arena Management System
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
